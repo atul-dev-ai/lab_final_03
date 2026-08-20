@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management</title>
+</head>
+<body>
+
+    <h2>Add / Update Student</h2>
+    
+    <form action="/student/save" method="post" th:object="${student}">
+        <input type="hidden" th:field="*{id}">
+        
+        <div>
+            <label>Name:</label>
+            <input type="text" th:field="*{name}" required>
+        </div>
+        <br>
+        
+        <div>
+            <label>CGPA:</label>
+            <input type="number" th:field="*{cgpa}" step="0.01" min="0.00" max="4.00" required>
+        </div>
+        <br>
+        
+        <button type="submit">Save Student</button>
+        <a th:href="@{/}" th:if="${student.id != null}">
+            <button type="button">Cancel Edit</button>
+        </a>
+    </form>
+
+    <hr>
+
+    <h2>Student List</h2>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>CGPA</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="std : ${students}">
+                <td class="" th:text="${std.id}"></td>
+                <td th:text="${std.name}"></td>
+                <td th:text="${std.cgpa}"></td>
+                <td>
+                    <a th:href="@{/student/edit/{id}(id=${std.id})}">
+                        <button type="button">Edit</button>
+                    </a>
+                    <a th:href="@{/student/delete/{id}(id=${std.id})}">
+                        <button type="button">Delete</button>
+                    </a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(students)}">
+                <td colspan="4">No students found.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
